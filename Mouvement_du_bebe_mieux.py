@@ -15,6 +15,11 @@ while True:
         x2 = accelerometer.get_x()
         y2 = accelerometer.get_y()
         z2 = accelerometer.get_z()
+
+        if accelerometer.was_gesture("freefall"):
+            display.scroll("SOS", wait=False)
+            votes = []
+            
         position_actuelle = (x2, y2, z2)
         delta_x = abs(position_prec[0] - position_actuelle[0])
         delta_y = abs(position_prec[1] - position_actuelle[1])
@@ -62,6 +67,5 @@ while True:
 #Si waitla valeur est True, cette fonction se bloquera 
 #jusqu'à la fin de l'animation ; sinon, l'animation se déroulera 
 #en arrière-plan. (c'est dans les explications du microbit)
-
         print(etat_final)
         votes = []   #on vide la liste pour les 5 secondes suivantes
