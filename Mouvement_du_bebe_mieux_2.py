@@ -1,6 +1,10 @@
 # Imports go at the top
 from microbit import *
 import radio
+import music
+
+berceuse = ['C4:4', 'D4', 'E4', 'C4', 'C4', 'D4', 'E4', 'C4',
+            'E4:4', 'F4', 'G4:8', 'E4:4', 'F4', 'G4:8']
 radio.on()
 radio.config(channel=7, address=0x12345678, group=200)
 
@@ -70,8 +74,10 @@ while True:
             display.scroll("ZZZ", wait=False)
         elif etat_final == "agite":
             display.scroll("COUCOU", wait=False)
+            music.play(berceuse, wait=False)
         else:
             display.scroll("DANGER", wait=False)
+            music.play(berceuse, wait=False)
 #Si waitla valeur est True, cette fonction se bloquera 
 #jusqu'à la fin de l'animation ; sinon, l'animation se déroulera 
 #en arrière-plan. (c'est dans les explications du microbit)
